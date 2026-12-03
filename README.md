@@ -4,6 +4,8 @@
 
 Este repositório tem o protótipo visual das telas para desktop. Os dados são fictícios e não há back-end.
 
+**Ver online:** https://jmsadev.github.io/alta-mvp/
+
 ## Telas
 
 | Tela | Arquivo |
