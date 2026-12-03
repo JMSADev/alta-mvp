@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Vencimentos</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.norma{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;align-items:center;gap:var(--s3);font-size:var(--fs-sm);padding:var(--s2) 0}
+.norma b{font-weight:600}
+.reciclagem{background:var(--ink);color:#fff}
+.reciclagem .card-sub{color:#A9A9A4}
+.reciclagem .tile{background:#242422}
+.reciclagem .kv span:first-child{color:#A9A9A4}
+</style>
+</head>
+<body data-page="vencimentos">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Vencimentos</h1>
+        <p>NRs e ASOs de 248 colaboradores · atualizado hoje às 07:00</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-white" data-toast="Relatório para auditoria gerado (PDF)"><i class="ti ti-file-export"></i>Relatório para auditoria</button>
+        <a class="btn btn-dark" href="agenda.html#nova"><i class="ti ti-plus"></i>Agendar reciclagem</a>
+      </div>
+    </header>
+
+    <section class="kpis compact">
+      <div class="card kpi danger">
+        <div class="kpi-top">Vencidos<span class="icon-sm"><i class="ti ti-alert-octagon"></i></span></div>
+        <div><div class="kpi-value">4</div><div class="kpi-foot"><span class="badge">sem turma</span>resolver agora</div></div>
+      </div>
+      <div class="card kpi warn">
+        <div class="kpi-top">Vencem em 30 dias<span class="icon-sm"><i class="ti ti-alert-triangle"></i></span></div>
+        <div><div class="kpi-value">18</div><div class="kpi-foot"><span class="badge">7 sem turma</span>agendar logo</div></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-top">Vencem em 60 dias<span class="icon-sm"><i class="ti ti-clock"></i></span></div>
+        <div><div class="kpi-value">31</div><div class="kpi-foot"><span class="badge b-neutral">aviso automático</span>em 30 dias</div></div>
+      </div>
+      <div class="card kpi accent">
+        <div class="kpi-top">Em dia<span class="icon-sm"><i class="ti ti-circle-check"></i></span></div>
+        <div><div class="kpi-value">195</div><div class="kpi-foot"><span class="badge">79%</span>da equipe</div></div>
+      </div>
+    </section>
+
+    <section class="grid grid-start">
+      <div class="card">
+        <div class="card-head" style="align-items:center">
+          <div class="seg" id="tipo"><button class="on" data-v="NR">NRs</button><button data-v="ASO">ASOs</button></div>
+          <div class="toolbar">
+            <label class="search"><i class="ti ti-search"></i><input id="busca" placeholder="Buscar colaborador"></label>
+            <select class="select" id="status">
+              <option value="all">Todas as situações</option>
+              <option value="vencido">Vencidos</option>
+              <option value="30">Em 30 dias</option>
+              <option value="60">Em 60 dias</option>
+            </select>
+          </div>
+        </div>
+        <table class="table">
+          <thead><tr><th>Colaborador</th><th id="th-item">Norma</th><th>Vence em</th><th>Situação</th><th style="text-align:right">Ação</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+        <div class="table-foot"><span id="contagem"></span><div class="pager"><button class="on">1</button><button>2</button><button>3</button></div></div>
+        <div class="empty-note hide" id="nota-aso" style="margin-top:var(--s4)"><i class="ti ti-lock"></i>Para proteger dados de saúde (LGPD), os ASOs mostram só a situação: apto, a vencer ou vencido.</div>
+      </div>
+
+      <div class="stack">
+        <div class="card reciclagem">
+          <div class="card-head" style="margin-bottom:var(--s4)">
+            <div><div class="card-title">Reciclagem sugerida</div><div class="card-sub">Montada pela ALTA a partir dos vencimentos</div></div>
+            <span class="icon-sm" style="background:var(--accent);color:var(--ink)"><i class="ti ti-sparkles"></i></span>
+          </div>
+          <div class="tile" style="padding:var(--s2) var(--s4)">
+            <div class="kv"><span>Treinamento</span><b>NR-35 · altura</b></div>
+            <div class="kv"><span>Pessoas</span><b>7 do turno A</b></div>
+            <div class="kv"><span>Melhor horário</span><b>Sex 05 · 08h</b></div>
+            <div class="kv"><span>Sala e instrutor</span><b>Sala 2 · Carlos</b></div>
+          </div>
+          <a class="btn btn-accent" style="width:100%;justify-content:center;margin-top:var(--s5)" href="agenda.html#nova">Criar turma de reciclagem</a>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Equipe em dia por norma</div><div class="card-sub">Meta: 90% em cada norma</div></div></div>
+          <div class="norma"><b>NR-10</b><div class="bar"><div style="width:84%"></div></div><span>84%</span></div>
+          <div class="norma"><b>NR-12</b><div class="bar"><div style="width:93%;background:var(--accent)"></div></div><span>93%</span></div>
+          <div class="norma"><b>NR-13</b><div class="bar"><div style="width:96%;background:var(--accent)"></div></div><span>96%</span></div>
+          <div class="norma"><b>NR-33</b><div class="bar"><div style="width:88%"></div></div><span>88%</span></div>
+          <div class="norma"><b>NR-35</b><div class="bar"><div style="width:71%;background:var(--danger)"></div></div><span style="color:var(--danger-text);font-weight:600">71%</span></div>
+          <div class="norma"><b>ASO</b><div class="bar"><div style="width:97%;background:var(--accent)"></div></div><span>97%</span></div>
+          <div class="empty-note" style="margin-top:var(--s3)"><i class="ti ti-bell"></i>Avisos automáticos com 60 e 30 dias de antecedência</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="layout.js"></script>
+<script>
+const DADOS = [
+  {n:'João Pereira',s:'Manutenção',t:'A',tipo:'NR',item:'NR-35',d:-3},
+  {n:'Marta Dias',s:'Elétrica',t:'B',tipo:'NR',item:'NR-10',d:-1},
+  {n:'Pedro Alves',s:'Caldeira',t:'A',tipo:'NR',item:'NR-35',d:-6},
+  {n:'Carla Nunes',s:'Moagem',t:'C',tipo:'NR',item:'NR-12',d:-2},
+  {n:'Ana Lima',s:'Elétrica',t:'A',tipo:'NR',item:'NR-10',d:12},
+  {n:'Lucas Reis',s:'Caldeira',t:'A',tipo:'NR',item:'NR-35',d:20},
+  {n:'Diego Rocha',s:'Manutenção',t:'B',tipo:'NR',item:'NR-33',d:26},
+  {n:'Paula Melo',s:'Logística',t:'A',tipo:'NR',item:'NR-35',d:41},
+  {n:'Tiago Brito',s:'Moagem',t:'C',tipo:'NR',item:'NR-12',d:55},
+  {n:'Rui Souza',s:'Caldeira',t:'C',tipo:'ASO',item:'ASO periódico',d:-4},
+  {n:'Ana Lima',s:'Elétrica',t:'A',tipo:'ASO',item:'ASO periódico',d:18},
+  {n:'Lucas Reis',s:'Caldeira',t:'A',tipo:'ASO',item:'ASO periódico',d:47},
+  {n:'Bruno Lopes',s:'Logística',t:'B',tipo:'ASO',item:'ASO periódico',d:58},
+];
+const DATA_BASE = new Date(2026,11,4);
+let tipo = 'NR';
+
+function fmt(d){ const x = new Date(DATA_BASE); x.setDate(x.getDate()+d); return x.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+function situacao(d){
+  if (d < 0) return ['b-danger', `vencido há ${-d} dia${d===-1?'':'s'}`, 'vencido'];
+  if (d <= 30) return ['b-warn', `${d} dias`, '30'];
+  return ['b-neutral', `${d} dias`, '60'];
+}
+function render(){
+  const q = document.getElementById('busca').value.toLowerCase();
+  const st = document.getElementById('status').value;
+  const rows = DADOS.filter(r => r.tipo===tipo && r.n.toLowerCase().includes(q) && (st==='all' || situacao(r.d)[2]===st))
+    .sort((a,b)=>a.d-b.d);
+  document.getElementById('linhas').innerHTML = rows.map(r=>{
+    const [cls,txt] = situacao(r.d);
+    const ini = r.n.split(' ').map(s=>s[0]).join('');
+    const acao = r.tipo==='NR'
+      ? `<a class="btn btn-sm ${r.d<0?'btn-dark':'btn-white'}" href="agenda.html#nova">Agendar</a>`
+      : `<button class="btn btn-sm btn-white" onclick="altaToast('Exame de ${r.n} solicitado à medicina do trabalho')">Pedir exame</button>`;
+    return `<tr>
+      <td><div class="person"><div class="avatar" style="background:${r.d<0?'var(--danger-soft)':'var(--surface)'};color:${r.d<0?'var(--danger-text)':'inherit'}">${ini}</div><div><b>${r.n}</b><span>${r.s} · turno ${r.t}</span></div></div></td>
+      <td>${r.item}</td>
+      <td>${fmt(r.d)}</td>
+      <td><span class="badge ${cls}">${txt}</span></td>
+      <td style="text-align:right">${acao}</td></tr>`;
+  }).join('') || `<tr><td colspan="5" class="muted">Nenhum resultado para esse filtro.</td></tr>`;
+  document.getElementById('contagem').textContent = `Mostrando ${rows.length} de ${tipo==='NR'?53:22} pendências`;
+  document.getElementById('th-item').textContent = tipo==='NR' ? 'Norma' : 'Exame';
+  document.getElementById('nota-aso').classList.toggle('hide', tipo!=='ASO');
+}
+document.getElementById('tipo').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ tipo=b.dataset.v; render(); } });
+document.getElementById('busca').addEventListener('input', render);
+document.getElementById('status').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>

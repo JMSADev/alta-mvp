@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Notificações</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.phone{width:280px;margin:0 auto;border-radius:36px;background:var(--ink);padding:10px}
+.phone-in{border-radius:28px;overflow:hidden;background:#ECE9E2}
+.wa-top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:var(--s3);padding:var(--s4) var(--s4) var(--s3)}
+.wa-top .brand-mark{width:34px;height:34px;padding:6px;border-radius:50%;background:#1d1d1b}
+.wa-body{padding:var(--s4) var(--s3);min-height:320px;display:flex;flex-direction:column;gap:var(--s2)}
+.bubble{background:#fff;border-radius:12px 12px 12px 4px;padding:var(--s3);font-size:var(--fs-sm);line-height:1.45;max-width:92%}
+.bubble time{display:block;text-align:right;font-size:11px;color:var(--text-3);margin-top:4px}
+.wa-btn{background:#fff;border-radius:10px;text-align:center;padding:var(--s2);font-size:var(--fs-sm);font-weight:600;color:#1F7A3D;max-width:92%}
+.me{align-self:flex-end;background:#D9FDD3;border-radius:12px 12px 4px 12px;padding:var(--s2) var(--s3);font-size:var(--fs-sm)}
+.rule{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0}
+.rule+.rule{border-top:1px solid var(--line)}
+.ch{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+</style>
+</head>
+<body data-page="notificacoes">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Notificações</h1>
+        <p>Avisos automáticos pelo WhatsApp e por e-mail</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-dark" data-toast="Lembrete reenviado a 2 pessoas sem resposta"><i class="ti ti-send"></i>Reenviar para quem não respondeu</button>
+      </div>
+    </header>
+
+    <section class="kpis three compact">
+      <div class="card kpi">
+        <div class="kpi-top">Enviadas hoje<span class="icon-sm"><i class="ti ti-send"></i></span></div>
+        <div><div class="kpi-value">86</div><div class="kpi-foot"><span class="badge b-neutral">72 WhatsApp</span>14 e-mail</div></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-top">Lidas<span class="icon-sm"><i class="ti ti-checks"></i></span></div>
+        <div><div class="kpi-value">91<small>%</small></div><div class="kpi-foot"><span class="badge b-ok">↑ 4%</span>vs semana passada</div></div>
+      </div>
+      <div class="card kpi accent">
+        <div class="kpi-top">Confirmaram presença<span class="icon-sm"><i class="ti ti-user-check"></i></span></div>
+        <div><div class="kpi-value">78<small style="color:rgba(17,17,17,.6)">%</small></div><div class="kpi-foot"><span class="badge">67 pessoas</span>pelo botão do WhatsApp</div></div>
+      </div>
+    </section>
+
+    <section class="grid grid-start">
+      <div class="card">
+        <div class="card-head" style="align-items:center">
+          <div class="card-title">Histórico de envios</div>
+          <div class="seg" id="tipo"><button class="on" data-t="all">Todos</button><button data-t="lembrete">Lembretes</button><button data-t="reag">Reagendamentos</button><button data-t="venc">Vencimentos</button></div>
+        </div>
+        <table class="table">
+          <thead><tr><th>Aviso</th><th>Canal</th><th>Enviado</th><th>Respostas</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-head" style="margin-bottom:var(--s4)"><div><div class="card-title">Como chega para o colaborador</div><div class="card-sub">Lembrete 24 h antes da turma</div></div></div>
+          <div class="phone"><div class="phone-in">
+            <div class="wa-top"><span class="brand-mark"><img src="logo-alta.png" alt=""></span><div style="line-height:1.3"><b style="font-size:var(--fs-sm)">ALTA Treinamentos</b><div style="font-size:11px;color:#A9A9A4">conta comercial</div></div></div>
+            <div class="wa-body">
+              <div class="bubble">Olá, João! Amanhã (05/12) você tem <b>NR-35 · Trabalho em altura</b>, das 08h às 16h, na Sala 2. Seu líder já liberou você da escala.<time>09:00</time></div>
+              <div class="wa-btn">Confirmo presença</div>
+              <div class="wa-btn">Não posso ir</div>
+              <div class="me">Confirmo presença ✓✓</div>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="margin-bottom:var(--s2)"><div><div class="card-title">Regras automáticas</div><div class="card-sub">Ligue ou desligue cada aviso</div></div></div>
+          <div class="rule"><span class="ch" style="background:var(--muted)"><i class="ti ti-calendar-plus"></i></span><div class="row-main"><b>Convite ao criar turma</b><span>Colaborador e líder</span></div><button class="switch on" aria-label="Convite ao criar turma"></button></div>
+          <div class="rule"><span class="ch" style="background:var(--muted)"><i class="ti ti-clock"></i></span><div class="row-main"><b>Lembrete 24 h antes</b><span>Com botão de confirmação</span></div><button class="switch on" aria-label="Lembrete 24 h antes"></button></div>
+          <div class="rule"><span class="ch" style="background:var(--muted)"><i class="ti ti-refresh"></i></span><div class="row-main"><b>Aviso de reagendamento</b><span>Assim que a turma mudar</span></div><button class="switch on" aria-label="Aviso de reagendamento"></button></div>
+          <div class="rule"><span class="ch" style="background:var(--muted)"><i class="ti ti-certificate"></i></span><div class="row-main"><b>Vencimento em 60 e 30 dias</b><span>Para o gestor e o colaborador</span></div><button class="switch on" aria-label="Aviso de vencimento"></button></div>
+          <div class="rule"><span class="ch" style="background:var(--muted)"><i class="ti ti-mail"></i></span><div class="row-main"><b>Cópia por e-mail</b><span>Para quem não tem WhatsApp</span></div><button class="switch" aria-label="Cópia por e-mail"></button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="layout.js"></script>
+<script>
+const ENVIOS = [
+  {t:'lembrete',ic:'clock',nome:'Lembrete 24 h · NR-35',sub:'Turma de sex 05 · Sala 2',ch:'wa',para:14,quando:'Hoje, 09:00',ok:12},
+  {t:'reag',ic:'refresh',nome:'Reagendamento · NR-12',sub:'Qua 03 → sex 05',ch:'wa',para:10,quando:'Hoje, 08:40',ok:10},
+  {t:'lembrete',ic:'clock',nome:'Lembrete 24 h · NR-33',sub:'Turma de ter 02 · Sala 3',ch:'wa',para:8,quando:'Ontem, 14:00',ok:6},
+  {t:'venc',ic:'certificate',nome:'Vencimento em 30 dias',sub:'NR-10 e NR-35',ch:'mail',para:18,quando:'Ontem, 07:00',ok:null},
+  {t:'lembrete',ic:'calendar-plus',nome:'Convite · NR-20',sub:'Turma de qua 03 · turno C',ch:'wa',para:6,quando:'01/12, 16:20',ok:5},
+  {t:'venc',ic:'certificate',nome:'Vencimento em 60 dias',sub:'31 colaboradores',ch:'wa',para:31,quando:'01/12, 07:00',ok:null},
+];
+let filtro='all';
+function render(){
+  document.getElementById('linhas').innerHTML = ENVIOS.filter(e=>filtro==='all'||e.t===filtro).map(e=>{
+    const canal = e.ch==='wa' ? '<span class="badge b-dark"><i class="ti ti-brand-whatsapp" style="font-size:13px"></i>WhatsApp</span>' : '<span class="badge b-neutral"><i class="ti ti-mail" style="font-size:13px"></i>E-mail</span>';
+    const resp = e.ok===null ? '<span class="muted" style="font-size:var(--fs-sm)">só informativo</span>'
+      : `<div style="display:flex;align-items:center;gap:var(--s2)"><div class="bar" style="width:56px;background:var(--surface)"><div style="width:${Math.round(e.ok/e.para*100)}%;background:${e.ok===e.para?'var(--accent)':'var(--ink)'}"></div></div><span style="font-size:var(--fs-sm);font-weight:500">${e.ok}/${e.para}</span></div>`;
+    return `<tr>
+      <td><div class="person"><span class="icon-sm" style="background:var(--surface)"><i class="ti ti-${e.ic}"></i></span><div><b>${e.nome}</b><span>${e.sub} · ${e.para} pessoas</span></div></div></td>
+      <td>${canal}</td><td style="font-size:var(--fs-sm)">${e.quando}</td><td>${resp}</td></tr>`;
+  }).join('');
+}
+document.getElementById('tipo').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ filtro=b.dataset.t; render(); } });
+render();
+</script>
+</body>
+</html>

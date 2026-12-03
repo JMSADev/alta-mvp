@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Salas</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.sala{display:flex;flex-direction:column;gap:var(--s5)}
+.sala-top{display:flex;align-items:flex-start;gap:var(--s3)}
+.sala-ic{width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sala-ic .ti{font-size:22px}
+.sala-top b{font-size:var(--fs-lg);font-weight:600;display:block;line-height:1.3}
+.timeline{position:relative;height:36px;background:var(--muted);border-radius:var(--r-sm);overflow:hidden}
+.timeline .blk{position:absolute;top:4px;bottom:4px;border-radius:7px;font-size:11px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.timeline .now{position:absolute;top:0;bottom:0;width:2px;background:var(--danger)}
+.hours{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:6px}
+.cap{display:flex;align-items:baseline;gap:4px}
+.cap b{font-size:var(--fs-2xl);font-weight:500;letter-spacing:-0.8px}
+.add{border:2px dashed var(--shift-c);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s3);color:var(--text-3);cursor:pointer;min-height:320px}
+.add:hover{border-color:var(--ink);color:var(--ink)}
+</style>
+</head>
+<body data-page="salas">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Salas</h1>
+        <p>5 espaços de treinamento · 3 em uso agora</p>
+      </div>
+      <div class="header-actions">
+        <span class="btn btn-white" style="cursor:default"><i class="ti ti-calendar"></i>Hoje, qui 04</span>
+        <button class="btn btn-dark" data-toast="Cadastro de sala aberto"><i class="ti ti-plus"></i>Nova sala</button>
+      </div>
+    </header>
+
+    <section class="cards-3" id="grade"></section>
+  </main>
+</div>
+<script src="layout.js"></script>
+<script>
+// linha do tempo de 06h a 22h (16 horas)
+const pos = h => ((h-6)/16*100).toFixed(2)+'%';
+const S = [
+  {n:'Sala 1',tipo:'Sala teórica',ic:'presentation',cap:10,rec:['Projetor','Ar-condicionado'],st:['b-danger','conflito às 14h'],blk:[[14,18,'NR-13','x']]},
+  {n:'Sala 2',tipo:'Sala teórica',ic:'presentation',cap:15,rec:['Projetor','Simulador de altura'],st:['b-dark','em uso'],blk:[[8,12,'NR-35 · 7','a']]},
+  {n:'Sala 3',tipo:'Sala teórica',ic:'presentation',cap:10,rec:['TV','Quadro branco'],st:['b-ok','livre agora'],blk:[[15,17,'NR-06','b']]},
+  {n:'Oficina',tipo:'Espaço prático',ic:'tool',cap:12,rec:['Máquinas','Bancadas','EPIs'],st:['b-ok','livre agora'],blk:[]},
+  {n:'Sala 4',tipo:'Sala teórica',ic:'presentation',cap:20,rec:['Projetor','Ar-condicionado'],st:['b-warn','em manutenção'],blk:[[6,22,'Em reforma até 12/12','m']]},
+];
+const COR={a:'background:var(--ink);color:#fff',b:'background:var(--accent);color:var(--ink)',x:'background:var(--danger-soft);color:var(--danger-text);border:1.5px dashed var(--danger)',m:'background:repeating-linear-gradient(45deg,#E6E6E2 0 6px,#F5F5F3 6px 12px);color:var(--text-2)'};
+document.getElementById('grade').innerHTML = S.map(s=>`
+  <article class="card sala">
+    <div class="sala-top">
+      <div class="sala-ic" style="background:var(--muted)"><i class="ti ti-${s.ic}"></i></div>
+      <div style="flex:1"><b>${s.n}</b><span class="muted" style="font-size:var(--fs-sm)">${s.tipo}</span></div>
+      <span class="badge ${s.st[0]}">${s.st[1]}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end">
+      <div class="cap"><b>${s.cap}</b><span class="muted">lugares</span></div>
+      <div class="chips" style="justify-content:flex-end">${s.rec.map(r=>`<span class="chip" style="background:var(--muted)">${r}</span>`).join('')}</div>
+    </div>
+    <div>
+      <div class="muted" style="font-size:var(--fs-xs);margin-bottom:var(--s2)">Ocupação hoje</div>
+      <div class="timeline">${s.blk.map(([a,b,t,c])=>`<div class="blk" style="left:${pos(a)};width:calc(${pos(b)} - ${pos(a)});${COR[c]}">${t}</div>`).join('')}<div class="now" style="left:${pos(10.5)}"></div></div>
+      <div class="hours"><span>06h</span><span>10h</span><span>14h</span><span>18h</span><span>22h</span></div>
+    </div>
+    <div style="display:flex;gap:var(--s2)">
+      <a class="btn btn-light btn-sm" style="flex:1;justify-content:center" href="agenda.html">Ver agenda</a>
+      <a class="btn btn-dark btn-sm" style="flex:1;justify-content:center" href="agenda.html#nova">Reservar</a>
+    </div>
+  </article>`).join('') + `<button class="card add" onclick="altaToast('Cadastro de sala aberto')"><i class="ti ti-plus" style="font-size:24px"></i><b>Adicionar sala</b><span style="font-size:var(--fs-sm)">Nome, capacidade e recursos</span></button>`;
+</script>
+</body>
+</html>

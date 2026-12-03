@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Colaboradores</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="colaboradores">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Colaboradores</h1>
+        <p>248 pessoas em 5 setores e 3 turnos</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-white" data-toast="Planilha importada: 12 colaboradores novos e 3 atualizados"><i class="ti ti-upload"></i>Importar planilha</button>
+        <button class="btn btn-dark" data-toast="Cadastro de colaborador aberto"><i class="ti ti-plus"></i>Novo colaborador</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-head" style="align-items:center;flex-wrap:wrap">
+        <div class="toolbar">
+          <label class="search"><i class="ti ti-search"></i><input id="busca" placeholder="Buscar por nome ou matrícula"></label>
+          <select class="select" id="setor"><option value="all">Todos os setores</option><option>Manutenção</option><option>Elétrica</option><option>Caldeira</option><option>Moagem</option><option>Logística</option></select>
+          <select class="select" id="sit"><option value="all">Todas as situações</option><option value="ok">Em dia</option><option value="warn">A vencer</option><option value="danger">Vencido</option></select>
+        </div>
+        <div class="seg" id="turno"><button class="on" data-t="all">Todos os turnos</button><button data-t="A">A</button><button data-t="B">B</button><button data-t="C">C</button></div>
+      </div>
+      <table class="table">
+        <thead><tr><th>Colaborador</th><th>Setor e cargo</th><th>Turno</th><th>Treinamentos</th><th>Próximo vencimento</th><th>Situação</th><th></th></tr></thead>
+        <tbody id="linhas"></tbody>
+      </table>
+      <div class="table-foot"><span id="contagem"></span><div class="pager"><button class="on">1</button><button>2</button><button>3</button><button>…</button><button>25</button></div></div>
+    </section>
+  </main>
+</div>
+<script src="layout.js"></script>
+<script>
+const P = [
+  {n:'João Pereira',m:'10231',s:'Manutenção',c:'Mecânico',t:'A',tr:['NR-10','NR-12','NR-35'],v:'NR-35 · venceu 01/12',sit:'danger'},
+  {n:'Ana Lima',m:'10457',s:'Elétrica',c:'Eletricista',t:'A',tr:['NR-10','NR-35'],v:'NR-10 · 16/12',sit:'warn'},
+  {n:'Rui Souza',m:'10112',s:'Caldeira',c:'Operador',t:'C',tr:['NR-13','NR-20'],v:'NR-13 · 21/01',sit:'ok'},
+  {n:'Lucas Reis',m:'10688',s:'Caldeira',c:'Operador',t:'A',tr:['NR-13','NR-35'],v:'NR-35 · 24/12',sit:'warn'},
+  {n:'Marta Dias',m:'10390',s:'Elétrica',c:'Técnica',t:'B',tr:['NR-10'],v:'NR-10 · venceu 03/12',sit:'danger'},
+  {n:'Pedro Alves',m:'10544',s:'Caldeira',c:'Auxiliar',t:'A',tr:['NR-13','NR-35'],v:'NR-35 · venceu 28/11',sit:'danger'},
+  {n:'Carla Nunes',m:'10871',s:'Moagem',c:'Operadora',t:'C',tr:['NR-12'],v:'NR-12 · venceu 02/12',sit:'danger'},
+  {n:'Diego Rocha',m:'10205',s:'Manutenção',c:'Soldador',t:'B',tr:['NR-12','NR-33','NR-35'],v:'NR-33 · 30/12',sit:'warn'},
+  {n:'Paula Melo',m:'10733',s:'Logística',c:'Conferente',t:'A',tr:['NR-11','NR-35'],v:'NR-35 · 14/01',sit:'ok'},
+  {n:'Tiago Brito',m:'10619',s:'Moagem',c:'Operador',t:'C',tr:['NR-12'],v:'NR-12 · 28/01',sit:'ok'},
+  {n:'Bruno Lopes',m:'10902',s:'Logística',c:'Operador de empilhadeira',t:'B',tr:['NR-11'],v:'NR-11 · 09/03',sit:'ok'},
+];
+const SIT = {ok:['b-ok','em dia'],warn:['b-warn','a vencer'],danger:['b-danger','vencido']};
+let turno='all';
+function render(){
+  const q=document.getElementById('busca').value.toLowerCase();
+  const se=document.getElementById('setor').value, si=document.getElementById('sit').value;
+  const rows=P.filter(p=>(p.n.toLowerCase().includes(q)||p.m.includes(q))&&(se==='all'||p.s===se)&&(si==='all'||p.sit===si)&&(turno==='all'||p.t===turno));
+  document.getElementById('linhas').innerHTML = rows.map(p=>{
+    const ini=p.n.split(' ').map(x=>x[0]).join('');
+    const [cls,txt]=SIT[p.sit];
+    return `<tr>
+      <td><div class="person"><div class="avatar" style="background:var(--surface)">${ini}</div><div><b>${p.n}</b><span>Matrícula ${p.m}</span></div></div></td>
+      <td><div class="person"><div><b style="font-weight:500">${p.s}</b><span>${p.c}</span></div></div></td>
+      <td><span class="shift shift-${p.t.toLowerCase()}">${p.t}</span></td>
+      <td><div class="chips">${p.tr.map(x=>`<span class="chip">${x}</span>`).join('')}</div></td>
+      <td style="font-size:var(--fs-sm)">${p.v}</td>
+      <td><span class="badge ${cls}">${txt}</span></td>
+      <td style="text-align:right"><button class="icon-btn" style="width:32px;height:32px;background:var(--surface)" aria-label="Mais opções" onclick="altaToast('Ficha de ${p.n} aberta')"><i class="ti ti-dots" style="font-size:16px"></i></button></td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="muted">Ninguém encontrado com esses filtros.</td></tr>';
+  document.getElementById('contagem').textContent=`Mostrando ${rows.length} de 248 colaboradores`;
+}
+document.getElementById('turno').addEventListener('click',e=>{const b=e.target.closest('button'); if(b){turno=b.dataset.t; render();}});
+['busca','setor','sit'].forEach(id=>document.getElementById(id).addEventListener(id==='busca'?'input':'change',render));
+render();
+</script>
+</body>
+</html>

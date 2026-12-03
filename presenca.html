@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Presença</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(137,243,54,.3)}
+.turma{display:grid;grid-template-columns:280px minmax(0,1fr);gap:var(--s6)}
+.qr-box{align-self:start;background:var(--ink);color:#fff;border-radius:var(--r-md);padding:var(--s6);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s4)}
+.qr-box svg{width:200px;height:200px;background:#fff;border-radius:var(--r-sm);padding:10px}
+.qr-box p{font-size:var(--fs-sm);color:#A9A9A4;line-height:1.4}
+.chamada .row{cursor:pointer}
+.chamada .row:hover{background:#EDEDEA}
+.big-num{font-size:40px;font-weight:500;letter-spacing:-1.5px;line-height:1}
+.setor{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;align-items:center;gap:var(--s3);font-size:var(--fs-sm);padding:var(--s2) 0}
+</style>
+</head>
+<body data-page="presenca">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Presença</h1>
+        <p>Check-in pelo celular ou pelo crachá, direto na sala</p>
+      </div>
+      <div class="header-actions">
+        <select class="select" style="background-color:var(--surface)">
+          <option>NR-35 · hoje 08h · Sala 2</option>
+          <option>NR-13 · hoje 14h · Sala 1</option>
+          <option>NR-20 · ontem 22h · Sala 2</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="grid grid-start">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-sub" style="margin:0 0 var(--s1)">NR-35 · Trabalho em altura · reciclagem</div>
+            <div style="font-size:var(--fs-xl);font-weight:600">Qui, 04 de dezembro · 08:00 – 12:00</div>
+            <div class="card-sub">Sala 2 · instrutor Roberto Dias · turno A</div>
+          </div>
+          <span class="badge b-ok live">em andamento</span>
+        </div>
+
+        <div class="turma">
+          <div class="qr-box">
+            <svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges" role="img" aria-label="QR Code de check-in"></svg>
+            <div><b>Aponte a câmera do celular</b><p>ou aproxime o crachá do leitor. O código muda a cada 30 s.</p></div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:var(--s3)">
+              <div><div class="muted" style="font-size:var(--fs-sm)">Presentes</div><div class="big-num"><span id="pres">5</span><small class="muted" style="font-size:var(--fs-xl);letter-spacing:0"> / 7</small></div></div>
+              <div class="seg" id="filtro"><button class="on" data-f="all">Todos</button><button data-f="falta">Faltando</button></div>
+            </div>
+            <div class="bar" style="margin-bottom:var(--s4)"><div id="pbar" style="width:71%;background:var(--accent)"></div></div>
+            <div class="list chamada" id="chamada"></div>
+            <div class="empty-note" style="margin-top:var(--s3)"><i class="ti ti-hand-click"></i>Clique numa pessoa para marcar a presença à mão</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--s4)">
+          <div class="empty-note"><i class="ti ti-certificate"></i>Ao encerrar, quem esteve presente recebe o certificado e a validade da NR-35 é renovada.</div>
+          <button class="btn btn-dark" data-toast="Turma encerrada. 5 certificados gerados e 2 faltas enviadas ao líder.">Encerrar e gerar certificados</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <div class="card-head">
+            <div><div class="card-title">Assiduidade por setor</div><div class="card-sub">Últimos 30 dias</div></div>
+            <span class="badge b-ok">94% geral</span>
+          </div>
+          <div class="setor"><span>Manutenção</span><div class="bar"><div style="width:96%"></div></div><b>96%</b></div>
+          <div class="setor"><span>Elétrica</span><div class="bar"><div style="width:93%"></div></div><b>93%</b></div>
+          <div class="setor"><span>Moagem</span><div class="bar"><div style="width:91%"></div></div><b>91%</b></div>
+          <div class="setor"><span>Logística</span><div class="bar"><div style="width:90%"></div></div><b>90%</b></div>
+          <div class="setor"><span>Caldeira</span><div class="bar"><div style="width:78%;background:var(--danger)"></div></div><b style="color:var(--danger-text)">78%</b></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><div class="card-title">Motivos de falta</div><div class="card-sub">23 faltas no mês</div></div></div>
+          <div class="list">
+            <div class="row"><span class="icon-sm" style="background:var(--surface)"><i class="ti ti-building-factory-2"></i></span><div class="row-main"><b>Escala de produção</b><span>Operador chamado para a linha</span></div><b>11</b></div>
+            <div class="row"><span class="icon-sm" style="background:var(--surface)"><i class="ti ti-first-aid-kit"></i></span><div class="row-main"><b>Atestado médico</b><span>Afastamento no dia</span></div><b>7</b></div>
+            <div class="row"><span class="icon-sm" style="background:var(--surface)"><i class="ti ti-message-off"></i></span><div class="row-main"><b>Não viu o aviso</b><span>Sem resposta no WhatsApp</span></div><b>5</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="layout.js"></script>
+<script>
+// QR Code ilustrativo (não é um código real)
+(function(){
+  const N=25, svg=document.getElementById('qr'); let s='';
+  let seed=7; const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  const finder=(x,y)=>{ s+=`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`; };
+  const inFinder=(x,y)=>(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+  for(let y=0;y<N;y++) for(let x=0;x<N;x++) if(!inFinder(x,y) && rnd()>0.52) s+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`;
+  finder(0,0); finder(N-7,0); finder(0,N-7);
+  svg.innerHTML=s;
+})();
+
+const PESSOAS = [
+  {n:'João Pereira',s:'Manutenção',h:'07:52',ok:true},
+  {n:'Lucas Reis',s:'Caldeira',h:'07:55',ok:true},
+  {n:'Pedro Alves',s:'Caldeira',h:'07:58',ok:true},
+  {n:'Paula Melo',s:'Logística',h:'08:01',ok:true},
+  {n:'Ana Lima',s:'Elétrica',h:'08:14',ok:true,atraso:true},
+  {n:'Marta Dias',s:'Elétrica',ok:false},
+  {n:'Diego Rocha',s:'Manutenção',ok:false},
+];
+let filtro='all';
+function render(){
+  const lista = PESSOAS.filter(p=>filtro==='all'||!p.ok);
+  document.getElementById('chamada').innerHTML = lista.map(p=>{
+    const i = PESSOAS.indexOf(p);
+    const ini = p.n.split(' ').map(x=>x[0]).join('');
+    const st = !p.ok ? '<span class="badge b-danger">ausente</span>' : p.atraso ? `<span class="badge b-warn">${p.h} · atraso</span>` : `<span class="badge b-ok">${p.h}</span>`;
+    return `<div class="row" data-i="${i}"><div class="avatar" style="background:var(--surface)">${ini}</div><div class="row-main"><b>${p.n}</b><span>${p.s}</span></div>${st}</div>`;
+  }).join('') || '<div class="empty-note">Todos presentes.</div>';
+  const pres = PESSOAS.filter(p=>p.ok).length;
+  document.getElementById('pres').textContent = pres;
+  document.getElementById('pbar').style.width = Math.round(pres/PESSOAS.length*100)+'%';
+  document.querySelectorAll('#chamada .row').forEach(r=>r.addEventListener('click',()=>{
+    const p = PESSOAS[+r.dataset.i];
+    p.ok = !p.ok; if(p.ok){ p.h='manual'; p.atraso=false; }
+    render();
+  }));
+}
+document.getElementById('filtro').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ filtro=b.dataset.f; render(); } });
+render();
+</script>
+</body>
+</html>

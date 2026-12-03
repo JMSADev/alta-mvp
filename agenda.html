@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Agenda</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.week-nav{display:flex;align-items:center;gap:var(--s2)}
+.week-nav .icon-btn{width:36px;height:36px}
+.ag-grid{display:grid;grid-template-columns:92px repeat(5,minmax(0,1fr));gap:var(--s2)}
+.ag-shift{padding:var(--s3) 0;display:flex;flex-direction:column;gap:2px}
+.ag-shift b{font-weight:600;font-size:var(--fs-sm)}
+.ag-shift span{font-size:var(--fs-xs);color:var(--text-3)}
+.cell{min-height:132px;border-radius:var(--r-sm);display:flex;flex-direction:column;gap:6px;padding:4px}
+.cell.today{background:var(--surface)}
+.cell .ev{min-height:58px;cursor:pointer;border:2px solid transparent;transition:transform .1s}
+.cell .ev:hover{transform:translateY(-1px)}
+.cell .ev.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--ink)}
+.cell .ev.ev-x.sel{box-shadow:0 0 0 2px var(--danger)}
+.hide{display:none!important}
+.detail-title{font-size:var(--fs-xl);font-weight:600;letter-spacing:-0.3px;line-height:1.3}
+.steps{display:flex;gap:var(--s2);margin-bottom:var(--s5)}
+.steps span{flex:1;height:4px;border-radius:2px;background:var(--muted)}
+.steps span.on{background:var(--ink)}
+.opt{display:flex;align-items:center;gap:var(--s3);padding:var(--s4);border-radius:var(--r-md);background:var(--muted);cursor:pointer;border:2px solid transparent}
+.opt.on{background:var(--surface);border-color:var(--ink)}
+.opt .radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--shift-c);flex-shrink:0}
+.opt.on .radio{border:5px solid var(--ink)}
+</style>
+</head>
+<body data-page="agenda">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Agenda</h1>
+        <p>Turmas organizadas por turno, sem choque com a produção</p>
+      </div>
+      <div class="header-actions">
+        <div class="week-nav">
+          <button class="icon-btn" aria-label="Semana anterior"><i class="ti ti-chevron-left"></i></button>
+          <span class="btn btn-white" style="cursor:default"><i class="ti ti-calendar"></i>01 a 05 de dezembro</span>
+          <button class="icon-btn" aria-label="Próxima semana"><i class="ti ti-chevron-right"></i></button>
+        </div>
+        <button class="btn btn-dark" id="btn-nova"><i class="ti ti-plus"></i>Nova turma</button>
+      </div>
+    </header>
+
+    <section class="grid grid-start">
+      <div class="card">
+        <div class="card-head" style="align-items:center">
+          <div class="seg" id="filtro-turno"><button class="on" data-t="all">Todos</button><button data-t="A">Turno A</button><button data-t="B">Turno B</button><button data-t="C">Turno C</button></div>
+          <select class="select"><option>Todos os setores</option><option>Manutenção</option><option>Elétrica</option><option>Caldeira</option><option>Moagem</option></select>
+        </div>
+        <div class="tile cal">
+          <div class="ag-grid" id="ag-grid"></div>
+        </div>
+        <div class="alert" id="alerta">
+          <span class="icon-sm"><i class="ti ti-alert-triangle"></i></span>
+          <p>Qui 14h: o instrutor Carlos Mendes já está em outra turma.<br><span>Sugestão: sex 14h, Sala 1. Todos os envolvidos serão avisados.</span></p>
+          <button class="btn btn-accent" id="btn-mover">Mover turma</button>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--ink)"></i>Turno A · 06h às 14h</span>
+          <span><i style="background:var(--accent)"></i>Turno B · 14h às 22h</span>
+          <span><i style="background:var(--shift-c)"></i>Turno C · 22h às 06h</span>
+          <span><i style="border:1.5px dashed var(--danger)"></i>Conflito</span>
+        </div>
+      </div>
+
+      <!-- detalhe da turma -->
+      <div class="card" id="painel-detalhe">
+        <div class="card-head">
+          <div>
+            <div class="card-sub" id="d-nr" style="margin:0 0 var(--s1)">NR-35</div>
+            <div class="detail-title" id="d-nome">Trabalho em altura</div>
+          </div>
+          <span class="badge b-dark" id="d-turno">Turno A</span>
+        </div>
+        <div class="tile" style="padding:var(--s2) var(--s4)">
+          <div class="kv"><span>Data</span><b id="d-data">Seg, 01 de dezembro</b></div>
+          <div class="kv"><span>Horário</span><b id="d-hora">08:00 – 16:00</b></div>
+          <div class="kv"><span>Sala</span><b id="d-sala">Sala 2</b></div>
+          <div class="kv"><span>Instrutor</span><b id="d-instr">Carlos Mendes</b></div>
+          <div class="kv"><span>Vagas</span><b id="d-vagas">12 de 15</b></div>
+        </div>
+        <div style="margin-top:var(--s5)">
+          <div style="display:flex;justify-content:space-between;font-size:var(--fs-sm);margin-bottom:var(--s2)"><span class="muted">Confirmaram pelo WhatsApp</span><b id="d-conf">11 de 12</b></div>
+          <div class="bar"><div id="d-bar" style="width:92%;background:var(--accent)"></div></div>
+        </div>
+        <div class="divider"></div>
+        <div style="font-weight:600;margin-bottom:var(--s3)">Participantes</div>
+        <div class="list" id="d-lista"></div>
+        <div style="display:flex;gap:var(--s3);margin-top:var(--s5)">
+          <button class="btn btn-light" style="flex:1;justify-content:center" data-toast="Escolha o novo horário arrastando a turma no calendário">Reagendar</button>
+          <a class="btn btn-dark" style="flex:1;justify-content:center" href="presenca.html"><i class="ti ti-qrcode"></i>Fazer chamada</a>
+        </div>
+      </div>
+
+      <!-- nova turma -->
+      <div class="card hide" id="painel-nova">
+        <div class="card-head" style="align-items:center">
+          <div class="detail-title">Nova turma</div>
+          <button class="icon-btn" style="background:var(--muted)" id="btn-fechar" aria-label="Fechar"><i class="ti ti-x"></i></button>
+        </div>
+        <div class="steps"><span class="on"></span><span class="on"></span><span></span></div>
+        <div class="field">
+          <label>1. Treinamento</label>
+          <select class="select" style="width:100%"><option>NR-35 · Trabalho em altura (8 h)</option><option>NR-10 · Segurança em eletricidade</option><option>NR-33 · Espaço confinado</option></select>
+        </div>
+        <div class="tile" style="padding:var(--s3) var(--s4);margin-top:var(--s3);font-size:var(--fs-sm)">
+          <b>7 pessoas precisam</b> <span class="muted">· 4 vencidas e 3 a vencer, todas do turno A</span>
+        </div>
+        <div class="field" style="margin-top:var(--s5)">
+          <label>2. Escolha um horário sugerido</label>
+          <div class="list" id="opcoes">
+            <div class="opt on"><span class="radio"></span><div class="row-main"><b>Sex 05 · 08:00 – 16:00</b><span>Sala 2 · Carlos Mendes</span></div><span class="badge b-accent">Melhor opção</span></div>
+            <div class="opt"><span class="radio"></span><div class="row-main"><b>Seg 08 · 08:00 – 16:00</b><span>Sala 1 · Roberto Dias</span></div></div>
+            <div class="opt"><span class="radio"></span><div class="row-main"><b>Ter 09 · 06:00 – 14:00</b><span>Oficina · Lúcia Santos</span></div></div>
+          </div>
+        </div>
+        <div class="empty-note" style="margin-top:var(--s3)"><i class="ti ti-shield-check" style="color:var(--ok-text)"></i>Sem choque com turnos, salas ou instrutores</div>
+        <div class="field" style="margin-top:var(--s5)">
+          <label>3. Confirmar</label>
+          <div class="row" style="background:var(--muted)"><i class="ti ti-brand-whatsapp"></i><div class="row-main" style="font-size:var(--fs-sm)">Colaboradores e líderes recebem o convite pelo WhatsApp</div><button class="switch on" aria-label="Avisar pelo WhatsApp"></button></div>
+        </div>
+        <button class="btn btn-dark" style="width:100%;justify-content:center;margin-top:var(--s5)" id="btn-criar">Criar turma</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="layout.js"></script>
+<script>
+const DIAS = ['Seg 01','Ter 02','Qua 03','Qui 04','Sex 05'];
+const DIAS_LONGOS = ['Seg, 01 de dezembro','Ter, 02 de dezembro','Qua, 03 de dezembro','Qui, 04 de dezembro','Sex, 05 de dezembro'];
+const HOJE = 3;
+const TURNOS = [['A','Turno A','06h às 14h'],['B','Turno B','14h às 22h'],['C','Turno C','22h às 06h']];
+const NOMES = ['João Pereira','Ana Lima','Lucas Reis','Marta Dias','Pedro Alves','Rui Souza','Carla Nunes','Diego Rocha','Paula Melo','Tiago Brito'];
+const SETORES = ['Manutenção','Elétrica','Caldeira','Moagem','Logística'];
+
+let eventos = [
+  {id:1,dia:0,t:'A',nr:'NR-35',nome:'Trabalho em altura',sala:'Sala 2',p:12,cap:15,instr:'Carlos Mendes',hora:'08:00 – 16:00',conf:11},
+  {id:2,dia:2,t:'A',nr:'NR-10',nome:'Segurança em eletricidade',sala:'Sala 1',p:8,cap:10,instr:'Lúcia Santos',hora:'08:00 – 12:00',conf:8},
+  {id:3,dia:4,t:'A',nr:'NR-12',nome:'Máquinas e equipamentos',sala:'Oficina',p:10,cap:12,instr:'Roberto Dias',hora:'08:00 – 16:00',conf:10},
+  {id:4,dia:3,t:'A',nr:'NR-35',nome:'Trabalho em altura · reciclagem',sala:'Sala 2',p:7,cap:15,instr:'Roberto Dias',hora:'08:00 – 12:00',conf:5},
+  {id:5,dia:0,t:'B',nr:'NR-06',nome:'Equipamento de proteção individual',sala:'Sala 3',p:14,cap:15,instr:'Lúcia Santos',hora:'15:00 – 17:00',conf:14},
+  {id:6,dia:1,t:'B',nr:'NR-33',nome:'Espaço confinado',sala:'Sala 3',p:8,cap:10,instr:'Carlos Mendes',hora:'14:00 – 18:00',conf:6},
+  {id:7,dia:3,t:'B',nr:'NR-13',nome:'Caldeiras e vasos de pressão',sala:'Sala 1',p:9,cap:10,instr:'Carlos Mendes',hora:'14:00 – 18:00',conf:7,conflito:true},
+  {id:8,dia:2,t:'C',nr:'NR-20',nome:'Inflamáveis e combustíveis',sala:'Sala 2',p:6,cap:15,instr:'Paulo Reis',hora:'22:00 – 02:00',conf:5},
+];
+let selecionado = 1;
+let filtro = 'all';
+
+function classe(e){ return e.conflito ? 'ev-x' : ({A:'ev-a',B:'ev-b',C:'ev-c'})[e.t]; }
+
+function render(){
+  const g = document.getElementById('ag-grid');
+  let h = '<div></div>' + DIAS.map((d,i)=>`<div class="cal-day ${i===HOJE?'today':''}"><span>${d}</span></div>`).join('');
+  TURNOS.forEach(([t,nome,hr])=>{
+    if (filtro!=='all' && filtro!==t) return;
+    h += `<div class="ag-shift"><b>${nome}</b><span>${hr}</span></div>`;
+    for(let d=0; d<5; d++){
+      const evs = eventos.filter(e=>e.dia===d && e.t===t);
+      h += `<div class="cell ${d===HOJE?'today':''}">` + evs.map(e=>`
+        <div class="ev ${classe(e)} ${e.id===selecionado?'sel':''}" data-id="${e.id}">
+          <b>${e.conflito?'<i class="ti ti-alert-triangle" style="font-size:14px"></i> ':''}${e.nr}</b>
+          <span>${e.conflito?'Conflito de instrutor':e.sala+' · '+e.p+' pessoas'}</span>
+        </div>`).join('') + '</div>';
+    }
+  });
+  g.innerHTML = h;
+  g.querySelectorAll('.ev').forEach(el=>el.addEventListener('click',()=>{ selecionado=+el.dataset.id; abrirDetalhe(); render(); }));
+  document.getElementById('alerta').classList.toggle('hide', !eventos.some(e=>e.conflito));
+}
+
+function abrirDetalhe(){
+  const e = eventos.find(x=>x.id===selecionado);
+  document.getElementById('painel-nova').classList.add('hide');
+  document.getElementById('painel-detalhe').classList.remove('hide');
+  document.getElementById('d-nr').textContent = e.nr;
+  document.getElementById('d-nome').textContent = e.nome;
+  const tb = document.getElementById('d-turno');
+  tb.textContent = 'Turno ' + e.t;
+  tb.className = 'badge ' + (e.conflito ? 'b-danger' : e.t==='A' ? 'b-dark' : e.t==='B' ? 'b-accent' : 'b-neutral');
+  if (e.conflito) tb.textContent = 'Conflito';
+  document.getElementById('d-data').textContent = DIAS_LONGOS[e.dia];
+  document.getElementById('d-hora').textContent = e.hora;
+  document.getElementById('d-sala').textContent = e.sala;
+  document.getElementById('d-instr').textContent = e.instr;
+  document.getElementById('d-vagas').textContent = e.p + ' de ' + e.cap;
+  document.getElementById('d-conf').textContent = e.conf + ' de ' + e.p;
+  document.getElementById('d-bar').style.width = Math.round(e.conf/e.p*100) + '%';
+  const lista = [];
+  for(let i=0;i<4;i++){
+    const nome = NOMES[(e.id*3+i)%NOMES.length];
+    const ini = nome.split(' ').map(s=>s[0]).join('');
+    const ok = i < 4 - Math.min(2, e.p-e.conf);
+    lista.push(`<div class="row"><div class="avatar" style="background:var(--surface)">${ini}</div><div class="row-main"><b>${nome}</b><span>${SETORES[(e.id+i)%SETORES.length]} · turno ${e.t}</span></div><span class="badge ${ok?'b-ok':'b-warn'}">${ok?'confirmou':'sem resposta'}</span></div>`);
+  }
+  if (e.p > 4) lista.push(`<div class="empty-note" style="padding:var(--s1) var(--s3)">+ ${e.p-4} participantes</div>`);
+  document.getElementById('d-lista').innerHTML = lista.join('');
+}
+
+function abrirNova(){
+  document.getElementById('painel-detalhe').classList.add('hide');
+  document.getElementById('painel-nova').classList.remove('hide');
+  selecionado = 0; render();
+}
+
+document.getElementById('filtro-turno').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  filtro = b.dataset.t; render();
+});
+document.getElementById('btn-mover').addEventListener('click', ()=>{
+  const e = eventos.find(x=>x.conflito);
+  e.dia = 4; e.conflito = false; selecionado = e.id;
+  render(); abrirDetalhe();
+  altaToast('Turma movida para sex 14h. 9 pessoas e 2 líderes avisados.');
+});
+document.getElementById('btn-nova').addEventListener('click', abrirNova);
+document.getElementById('btn-fechar').addEventListener('click', ()=>{ selecionado = 1; render(); abrirDetalhe(); });
+document.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+  document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on')); o.classList.add('on');
+}));
+document.getElementById('btn-criar').addEventListener('click', ()=>{
+  const id = Math.max(...eventos.map(e=>e.id)) + 1;
+  eventos.push({id,dia:4,t:'A',nr:'NR-35',nome:'Trabalho em altura · reciclagem',sala:'Sala 2',p:7,cap:15,instr:'Carlos Mendes',hora:'08:00 – 16:00',conf:0});
+  selecionado = id; render(); abrirDetalhe();
+  altaToast('Turma criada. 7 convites enviados pelo WhatsApp.');
+});
+
+render();
+if (location.hash === '#nova') abrirNova(); else abrirDetalhe();
+window.addEventListener('hashchange', () => { if (location.hash === '#nova') abrirNova(); });
+</script>
+</body>
+</html>

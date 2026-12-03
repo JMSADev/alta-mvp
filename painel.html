@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Painel</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="painel">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Bom dia, Mariana</h1>
+        <p>Semana 49 · 01 a 05 de dezembro · 1 conflito para revisar</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" aria-label="Buscar"><i class="ti ti-search"></i></button>
+        <a class="icon-btn dot" href="notificacoes.html" aria-label="Notificações"><i class="ti ti-bell"></i></a>
+        <a class="btn btn-dark" href="agenda.html#nova"><i class="ti ti-plus"></i>Nova turma</a>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi">
+        <div class="kpi-top">Turmas na semana<span class="icon-sm"><i class="ti ti-calendar"></i></span></div>
+        <div><div class="kpi-value">12</div><div class="kpi-foot"><span class="badge b-ok">↑ 2</span>vs semana passada</div></div>
+      </div>
+      <div class="card kpi">
+        <div class="kpi-top">Taxa de presença<span class="icon-sm"><i class="ti ti-user-check"></i></span></div>
+        <div><div class="kpi-value">94<small>%</small></div><div class="kpi-foot"><span class="badge b-ok">↑ 6%</span>no mês</div></div>
+      </div>
+      <div class="card kpi warn">
+        <div class="kpi-top">Vencem em 30 dias<span class="icon-sm"><i class="ti ti-alert-triangle"></i></span></div>
+        <div><div class="kpi-value">18</div><div class="kpi-foot"><span class="badge">4 vencidos</span>precisam de turma</div></div>
+      </div>
+      <div class="card kpi accent">
+        <div class="kpi-top">Conflitos evitados<span class="icon-sm"><i class="ti ti-shield-check"></i></span></div>
+        <div><div class="kpi-value">7</div><div class="kpi-foot"><span class="badge b-ok">↑ 3</span>este mês</div></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-head">
+          <div><div class="card-title">Agenda × turnos</div><div class="card-sub">01 a 05 de dezembro</div></div>
+          <div class="seg"><button class="on">Todos</button><button>Turno A</button><button>Turno B</button><button>Turno C</button></div>
+        </div>
+        <div class="tile cal">
+          <div class="cal-grid">
+            <div></div>
+            <div class="cal-day">Seg 01</div><div class="cal-day">Ter 02</div><div class="cal-day">Qua 03</div><div class="cal-day today"><span>Qui 04</span></div><div class="cal-day">Sex 05</div>
+
+            <div class="cal-hour">08h</div>
+            <div class="ev ev-a"><b>NR-35</b><span>Sala 2 · 12 pessoas</span></div>
+            <div class="slot"></div>
+            <div class="ev ev-a"><b>NR-10</b><span>Sala 1 · 8 pessoas</span></div>
+            <div class="slot today"></div>
+            <div class="ev ev-a"><b>NR-12</b><span>Oficina · 10 pessoas</span></div>
+
+            <div class="cal-hour">14h</div>
+            <div class="slot"></div>
+            <div class="ev ev-b"><b>NR-33</b><span>Sala 3 · turno B</span></div>
+            <div class="slot"></div>
+            <div class="ev ev-x"><b><i class="ti ti-alert-triangle" style="font-size:14px"></i> NR-13</b><span>Conflito de instrutor</span></div>
+            <div class="slot"></div>
+
+            <div class="cal-hour">22h</div>
+            <div class="slot"></div>
+            <div class="slot"></div>
+            <div class="ev ev-c"><b>NR-20</b><span>Sala 2 · turno C</span></div>
+            <div class="slot today"></div>
+            <div class="slot"></div>
+          </div>
+        </div>
+        <div class="alert">
+          <span class="icon-sm"><i class="ti ti-alert-triangle"></i></span>
+          <p>Qui 14h: o instrutor Carlos já está em outra turma.<br><span>Sugestão: sex 14h, Sala 1. Todos os envolvidos serão avisados.</span></p>
+          <button class="btn btn-accent" data-toast="Turma movida para sex 14h. 9 pessoas avisadas.">Mover turma</button>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--ink)"></i>Turno A</span>
+          <span><i style="background:var(--accent)"></i>Turno B</span>
+          <span><i style="background:var(--shift-c)"></i>Turno C</span>
+          <span><i style="border:1.5px dashed var(--danger)"></i>Conflito</span>
+        </div>
+      </div>
+
+      <div class="stack fill">
+        <div class="card">
+          <div class="card-head" style="align-items:center">
+            <div class="card-title">Vencimentos de NRs</div>
+            <a class="link" href="vencimentos.html">Ver todos<i class="ti ti-arrow-up-right"></i></a>
+          </div>
+          <div class="list">
+            <div class="row"><div class="avatar" style="background:var(--danger-soft);color:var(--danger-text)">JP</div><div class="row-main"><b>João Pereira</b><span>NR-35 · Manutenção</span></div><span class="badge b-danger">vencido</span></div>
+            <div class="row"><div class="avatar" style="background:var(--surface)">AL</div><div class="row-main"><b>Ana Lima</b><span>NR-10 · Elétrica</span></div><span class="badge b-warn">12 dias</span></div>
+            <div class="row"><div class="avatar" style="background:var(--surface)">RS</div><div class="row-main"><b>Rui Souza</b><span>ASO · Caldeira</span></div><span class="badge b-ok">apto</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="align-items:center">
+            <div class="card-title">Últimos avisos</div>
+            <a class="icon-sm" href="notificacoes.html" style="background:var(--ink);color:#fff" aria-label="Abrir notificações"><i class="ti ti-brand-whatsapp"></i></a>
+          </div>
+          <div class="list">
+            <div class="notice">
+              <div class="notice-mark" style="background:var(--accent);color:var(--ink)">24h</div>
+              <div class="row-main"><b>Lembrete · NR-35</b><span>14 pessoas · 12 confirmaram</span><div class="progress"><div style="width:86%"></div></div></div>
+            </div>
+            <div class="notice">
+              <div class="notice-mark" style="background:#3A3A38"><i class="ti ti-refresh"></i></div>
+              <div class="row-main"><b>Reagendamento · NR-12</b><span>8 pessoas avisadas · 08:40</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="layout.js"></script>
+</body>
+</html>

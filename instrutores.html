@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALTA · Instrutores</title>
+<link rel="icon" type="image/png" href="logo-alta.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.inst{display:flex;flex-direction:column;gap:var(--s5)}
+.inst-top{display:flex;align-items:center;gap:var(--s3)}
+.inst-top b{font-size:var(--fs-lg);font-weight:600;display:block;line-height:1.3}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.day{height:44px;border-radius:var(--r-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:500;background:var(--muted);color:var(--text-3);line-height:1.2}
+.day small{font-size:11px;font-weight:400}
+.day.busy{background:var(--ink);color:#fff}
+.day.busy small{color:#A9A9A4}
+.day.half{background:var(--accent);color:var(--ink)}
+.day.half small{color:rgba(17,17,17,.6)}
+.day.today{outline:2px solid var(--ink);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.stats div{background:var(--muted);border-radius:var(--r-sm);padding:var(--s3)}
+.stats span{font-size:var(--fs-xs);color:var(--text-3);display:block}
+.stats b{font-size:var(--fs-xl);font-weight:500;letter-spacing:-0.4px}
+</style>
+</head>
+<body data-page="instrutores">
+<div class="app">
+  <aside id="sidebar"></aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h1>Instrutores</h1>
+        <p>6 instrutores · 4 internos e 2 de empresas parceiras</p>
+      </div>
+      <div class="header-actions">
+        <div class="seg on-white"><button class="on">Todos</button><button>Disponíveis hoje</button><button>Externos</button></div>
+        <button class="btn btn-dark" data-toast="Cadastro de instrutor aberto"><i class="ti ti-plus"></i>Novo instrutor</button>
+      </div>
+    </header>
+
+    <div class="legend" style="margin:0">
+      <span><i style="background:var(--ink);border-radius:3px"></i>Dia ocupado</span>
+      <span><i style="background:var(--accent);border-radius:3px"></i>Meio período livre</span>
+      <span><i style="background:var(--shift-c);border-radius:3px"></i>Livre</span>
+    </div>
+
+    <section class="cards-3" id="grade"></section>
+  </main>
+</div>
+<script src="layout.js"></script>
+<script>
+const I = [
+  {n:'Carlos Mendes',e:'Técnico de segurança',ext:false,st:['b-danger','conflito qui 14h'],nr:['NR-13','NR-33','NR-35'],w:['busy','half','free','busy','free'],tm:9,h:46,av:'4,9'},
+  {n:'Lúcia Santos',e:'Engenheira eletricista',ext:false,st:['b-dark','em turma agora'],nr:['NR-06','NR-10'],w:['half','free','busy','busy','half'],tm:7,h:38,av:'4,8'},
+  {n:'Roberto Dias',e:'Técnico de segurança',ext:false,st:['b-dark','em turma agora'],nr:['NR-12','NR-35'],w:['free','free','half','busy','busy'],tm:8,h:52,av:'4,7'},
+  {n:'Paulo Reis',e:'Bombeiro civil',ext:false,st:['b-ok','livre hoje'],nr:['NR-20','NR-23'],w:['free','half','busy','free','free'],tm:4,h:18,av:'4,9'},
+  {n:'Fernanda Costa',e:'SST Consultoria',ext:true,st:['b-ok','livre hoje'],nr:['NR-33','NR-35'],w:['free','busy','free','free','half'],tm:3,h:24,av:'4,6'},
+  {n:'Marcos Lima',e:'Instituto parceiro',ext:true,st:['b-neutral','só às sextas'],nr:['NR-11','NR-12'],w:['free','free','free','free','busy'],tm:2,h:16,av:'4,8'},
+];
+const D=['Seg','Ter','Qua','Qui','Sex'], L={busy:'ocupado',half:'manhã',free:'livre'};
+document.getElementById('grade').innerHTML = I.map((x,i)=>{
+  const ini=x.n.split(' ').map(s=>s[0]).join('');
+  return `<article class="card inst">
+    <div class="inst-top">
+      <div class="avatar lg" style="background:${i%2?'var(--muted)':'var(--accent-soft)'};color:${i%2?'var(--ink)':'var(--accent-text)'}">${ini}</div>
+      <div style="flex:1;min-width:0"><b>${x.n}</b><span class="muted" style="font-size:var(--fs-sm)">${x.e}${x.ext?' · externo':''}</span></div>
+      <span class="badge ${x.st[0]}">${x.st[1]}</span>
+    </div>
+    <div><div class="muted" style="font-size:var(--fs-xs);margin-bottom:var(--s2)">Habilitado para</div><div class="chips">${x.nr.map(n=>`<span class="chip" style="background:var(--muted)">${n}</span>`).join('')}</div></div>
+    <div><div class="muted" style="font-size:var(--fs-xs);margin-bottom:var(--s2)">Esta semana</div>
+      <div class="week">${x.w.map((s,d)=>`<div class="day ${s==='busy'?'busy':s==='half'?'half':''} ${d===3?'today':''}">${D[d]}<small>${L[s]}</small></div>`).join('')}</div></div>
+    <div class="stats"><div><span>Turmas/mês</span><b>${x.tm}</b></div><div><span>Horas/mês</span><b>${x.h}h</b></div><div><span>Avaliação</span><b>${x.av}</b></div></div>
+    <div style="display:flex;gap:var(--s2)">
+      <a class="btn btn-light btn-sm" style="flex:1;justify-content:center" href="agenda.html">Ver agenda</a>
+      <button class="btn btn-dark btn-sm" style="flex:1;justify-content:center" onclick="altaToast('Mensagem enviada para ${x.n}')"><i class="ti ti-brand-whatsapp" style="font-size:16px"></i>Mensagem</button>
+    </div>
+  </article>`;
+}).join('');
+</script>
+</body>
+</html>
